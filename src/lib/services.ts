@@ -1,4 +1,4 @@
-import type { SummaryService } from "@/lib/types";
+import type { SummaryService } from "./types.ts";
 
 export type ServiceKind = "lxc" | "kvm" | "domain" | "hosting" | "reseller" | "email" | "other";
 
@@ -41,14 +41,14 @@ export function isActive(status: string | null | undefined) {
 
 export const kindOrder: ServiceKind[] = ["lxc", "kvm", "hosting", "reseller", "domain", "email", "other"];
 
-export const kindIcon: Record<ServiceKind, string> = {
-  lxc: "server-outline",
-  kvm: "hardware-chip-outline",
-  hosting: "globe-outline",
-  reseller: "people-outline",
-  domain: "at-outline",
-  email: "mail-outline",
-  other: "cube-outline",
+export const kindIcon: Record<ServiceKind, "server" | "chip" | "globe" | "people" | "at" | "mail" | "cube"> = {
+  lxc: "server",
+  kvm: "chip",
+  hosting: "globe",
+  reseller: "people",
+  domain: "at",
+  email: "mail",
+  other: "cube",
 };
 
 export const kindLabel: Record<ServiceKind, string> = {

@@ -1,0 +1,4 @@
+<resources>
+    <string name="captcha_title">Vérification de sécurité</string>
+    <string name="captcha_cancel">Annuler</string>
+</resources>
