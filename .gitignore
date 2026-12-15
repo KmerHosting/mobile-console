@@ -17,6 +17,6 @@ src-tauri/gen/android/app/src/main/assets
 *.keystore
 *.jks
 keystore.properties
-screens/
+/screens/
 .expo
 .DS_Store
