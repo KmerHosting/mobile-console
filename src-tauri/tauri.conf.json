@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "KmerHosting",
+  "version": "2.0.0",
+  "identifier": "com.kmerhosting.console",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "KmerHosting",
+        "width": 400,
+        "height": 820
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "mobile": [
+        { "scheme": ["kmerhosting"], "host": "auth", "appLink": false }
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png"
+    ],
+    "shortDescription": "KmerHosting console",
+    "longDescription": "Manage your KmerHosting domains, hosting, email, VPS servers, billing and support from your phone.",
+    "android": {
+      "minSdkVersion": 29
+    },
+    "iOS": {
+      "minimumSystemVersion": "14.0"
+    }
+  }
+}

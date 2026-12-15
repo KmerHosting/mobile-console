@@ -1,0 +1,47 @@
+[package]
+name = "kmerhosting-mobile-console"
+version = "2.0.0"
+description = "KmerHosting customer console for Android and iOS"
+license = "AGPL-3.0-only"
+repository = "https://github.com/KmerHosting/mobile-console"
+edition = "2021"
+rust-version = "1.85"
+
+[lib]
+name = "kmerhosting_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+kmerhosting-core = { path = "core" }
+tauri = { version = "2.13", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-deep-link = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+rand = "0.8"
+tokio = { version = "1", features = ["sync", "time", "macros"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+# Networking runs in Rust: the WebView would meet CORS and Origin rules that the
+# KmerHosting services set for their own web pages. TLS uses rustls with the
+# ring provider and Mozilla's roots, so Android needs no system TLS or cmake.
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-webpki-roots", "http2", "charset"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+webpki-roots = "1"
+tokio-tungstenite = { version = "0.26", default-features = false, features = ["connect", "handshake", "rustls-tls-webpki-roots"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = "0.15"
+
+[workspace]
+members = [".", "core"]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "unwind"
+strip = true

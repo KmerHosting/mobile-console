@@ -1,0 +1,7 @@
+<resources>
+    <!-- Follows the system's light or dark mode, like the app's pages. -->
+    <style name="Theme.kmerhosting" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/kh_bg</item>
+        <item name="colorPrimary">@color/kh_blue</item>
+    </style>
+</resources>
