@@ -48,7 +48,7 @@ npx expo run:android    # native build on a connected device
 
 ## Release
 
-Push a tag such as `v1.0.1`. The `Release` workflow builds:
+In GitHub, open **Actions › Release › Run workflow** and enter the version (for example `v1.0.0`), or push a tag such as `v1.0.1`. The `Release` workflow builds:
 
 - the Android APK, and an App Bundle (`.aab`) for Google Play when the release key is set;
 - an unsigned iOS Simulator build.
@@ -75,4 +75,4 @@ L'application regroupe tout l'espace client KmerHosting pour Android et iOS : do
 - **Commandes** : la recherche de domaine et le déploiement LXC sont dans l'application ; les autres commandes ouvrent la page du tableau de bord web. Les serveurs KVM sont en rupture de stock et ne sont pas proposés.
 - **Technologie** : Expo (React Native, TypeScript), un seul code pour Android et iOS, même authentification Supabase que le tableau de bord web.
 - **Sécurité** : aucun code serveur ni secret dans ce dépôt public, seulement les valeurs publiques prévues pour les clients.
-- **Publication** : un tag `v*` lance la compilation et crée la version GitHub. Voir la section Release pour la clé de signature Android, les besoins Apple et l'adresse de retour OAuth à autoriser dans Supabase.
+- **Publication** : dans GitHub, **Actions › Release › Run workflow** avec la version (par ex. `v1.0.0`), ou un tag `v*`, lance la compilation et crée la version GitHub. Voir la section Release pour la clé de signature Android, les besoins Apple et l'adresse de retour OAuth à autoriser dans Supabase.
