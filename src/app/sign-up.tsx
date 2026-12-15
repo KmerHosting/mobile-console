@@ -42,7 +42,7 @@ export default function SignUp() {
     setError(null);
     if (fullName.trim().length < 2) return setError("Enter your full name.");
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setError("Enter a valid email address.");
-    if (password.length < 8) return setError("Choose a stronger password: at least 8 characters with letters and numbers.");
+    if (!strongPassword(password)) return setError("Choose a stronger password: at least 10 characters with lowercase and uppercase letters, a digit and a symbol.");
     if (!captcha) return setError("Complete the security check first.");
     setBusy("email");
     try {
@@ -74,7 +74,7 @@ export default function SignUp() {
       <View style={{ gap: space.md }}>
         <Field label={t("Full name")} value={fullName} onChangeText={setFullName} autoComplete="name" textContentType="name" />
         <Field label={t("Email")} value={email} onChangeText={setEmail} autoCapitalize="none" autoComplete="email" keyboardType="email-address" textContentType="emailAddress" />
-        <Field label={t("Password")} value={password} onChangeText={setPassword} secure autoComplete="new-password" textContentType="newPassword" hint={t("At least 8 characters.")} />
+        <Field label={t("Password")} value={password} onChangeText={setPassword} secure autoComplete="new-password" textContentType="newPassword" hint={t("10+ characters, upper and lower case, a digit and a symbol.")} />
         <Turnstile ref={turnstile} language={language} onToken={setCaptcha} />
         {error ? <Banner tone="danger" title={t(error)} /> : null}
         <Button label={t("Create account")} loading={busy === "email"} disabled={busy !== null && busy !== "email"} onPress={submit} />
@@ -86,4 +86,9 @@ export default function SignUp() {
       <Link href="/sign-in" replace style={[font.body, { color: colors.brand, fontWeight: "600", textAlign: "center" }]}>{t("I already have an account")}</Link>
     </AuthShell>
   );
+}
+
+/** The same rule as Supabase Auth: 10 characters or more with lower and upper case, a digit and a symbol. */
+function strongPassword(value: string) {
+  return value.length >= 10 && /[a-z]/.test(value) && /[A-Z]/.test(value) && /\d/.test(value) && /[^A-Za-z0-9]/.test(value);
 }
