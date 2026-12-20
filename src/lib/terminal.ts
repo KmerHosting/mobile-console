@@ -1,4 +1,4 @@
-// Terminal helpers taken from the LXC portal (lxc-hosting-rust): theme, input chunks and copy.
+// Terminal helpers taken from the LXC portal (lxc-hosting): theme, input chunks and copy.
 // They read xterm.js buffers through a minimal structural type, so they can be tested
 // without a browser.
 
